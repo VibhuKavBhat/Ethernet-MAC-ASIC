@@ -86,7 +86,7 @@ Whenever you pull new RTL changes from `main`:
 
 ## 5. RTL & Verification Standards
 
-<!- **Respect the Interface Contract:** Match the exact module names, port names, bit widths, and reset polarity (`rst_n`, active-low) defined in `docs/interfaces.md` and `docs/register_map.md`. Do not change a shared port without discussing it first.>
+<!--- **Respect the Interface Contract:** Match the exact module names, port names, bit widths, and reset polarity (`rst_n`, active-low) defined in `docs/interfaces.md` and `docs/register_map.md`. Do not change a shared port without discussing it first.-->
 - **No Untested RTL:** Every module PR must include a standalone unit testbench in `tb/` that compiles cleanly with zero latches/errors and passes self-checking assertions.
 - **Keep Paths Relative:** Never hardcode absolute paths (e.g., `/home/user/...` or `C:\Users\...`) in scripts, filelists, or testbenches.
 
