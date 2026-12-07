@@ -19,27 +19,16 @@ If your `git status` shows generated build or simulation folders, do not run `gi
 
 ## 2. Git & Branching Workflow
 
-Direct pushes to `main` are not allowed. Every submission must go through a **Pull Request (PR)**.
-
-1. **Sync with `main` before starting:**
+1. **Use one working branch per assignment or module:**
+   - Assignments: `assign/01-fsm-<your-name>`
+   - MAC modules: `feat/<module-name>` (e.g., `feat/crc32`, `feat/tx-framer`)
+2. **Push freely to your own branch:** Commit and push work-in-progress, small bug fixes, and iterations directly to your branch as often as you want—no PR needed for every change.
+3. **Open a PR into `main` at milestones:** Once your assignment is complete or your module's unit testbench passes, open a single Pull Request into `main` for review.
+4. **Stay synced:** Pull `main` into your branch periodically so you don't fall behind on interface or doc updates:
    ```bash
-   git checkout main
-   git pull origin main
+   git fetch origin
+   git merge origin/main
    ```
-2. **Create a dedicated branch:**
-   - For assignments: `git checkout -b assign/01-fsm-<your-name>`
-   - For MAC RTL modules: `git checkout -b feat/<module-name>` (e.g., `feat/crc32`, `feat/tx-framer`)
-   - For bug fixes: `git checkout -b fix/<short-description>`
-3. **Commit small, clear changes:**
-   ```bash
-   git add <specific-files>
-   git commit -m "feat(tx): implement preamble and SFD states"
-   ```
-4. **Push and open a PR:**
-   ```bash
-   git push -u origin <your-branch-name>
-   ```
-   Open a Pull Request into `main` on GitHub and request a review.
 
 ---
 
