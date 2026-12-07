@@ -1,27 +1,48 @@
 # Vivado junk
+.Xil/
 *.cache/
+*.gen/
 *.hw/
 *.ip_user_files/
 *.runs/
 *.sim/
+xsim.dir/
+*.dir/
 *.log
 *.jou
 *.xpr
 *.dcp
 *.elf
+*.bit
+*.ltx
 *.str
 *.pb
 *.wdb
-*.dir
 
-
-# Simulation and Waveform files
+# Simulation & Waveform files (Icarus, Verilator, VCS, ModelSim, Xcelium)
 *.vcd
 *.fsdb
 *.fst
 *.vpd
 *.wlf
+*.vvp
+a.out
+obj_dir/
 simv
 simv.daidir/
 csrc/
 work/
+xcelium.d/
+*.shm/
+*.trn
+*.dsn
+*.key
+*.history
+cov_work/
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+*~
