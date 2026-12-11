@@ -46,3 +46,6 @@ Thumbs.db
 .vscode/
 *.swp
 *~
+
+# Mentor-only local docs
+docs/MENTOR_REFERENCE.md
