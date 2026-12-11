@@ -41,8 +41,8 @@ Before writing RTL, the team must collaboratively define and freeze the exact mo
 - **Shriram:** PHY (theory only), System Architect (finalizes [`docs/INTERFACES.md`](docs/INTERFACES.md)), Top-level integration (`mac_top.sv`), Reset Synchronizers.
 - **Ira:** AXI4-Stream wrappers (interfacing with the mentor-defined FIFO black-boxes).
 - **Mihir:** AXI4-Lite slave + CSR register bank ([`docs/REG_MAP.md`](docs/REG_MAP.md)) + interrupt logic + config/counter CDC synchronizers.
-- **Shobhit:** Parallel 8-bit CRC-32 engine (+ optionally 48-bit RX Address Filter).
-- **Faaiz:** TX & RX Packet FSMs.
+- **Shobhit:** Parallel 8-bit CRC-32 engine, Microarchitecture diagram.
+- **Faaiz:** TX & RX Packet FSMs, 48-bit RX Address Filter.
 - **Mentors (Vibhu & Shamit):** Provides TX/RX Async FIFO black-box interfaces now; guides FIFO CDC RTL implementation and low-power ASIC PD tradeoffs later.
 
 ---
@@ -52,7 +52,7 @@ See [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) for full Git, Vivado/simulato
 
 - **Layout:** `docs/`, `assignments/01_fsm/<name>/`, `rtl/{tx,rx,common,axi}/`, `verif/`, `pd/`.
 - **Branching:** One working branch per assignment/module (`assign/...`, `feat/...`); push freely during development, open a PR into `main` at milestones.
-- **Verification:** Every RTL module requires a standalone unit testbench with self-checking assertions (`if (actual !== expected)` or SVA).
+- **Verification:** Every RTL module requires a standalone, self-checking unit testbench (using procedural `if (actual !== expected) $error(...)` checks and a clear `PASS`/`FAIL` summary so it runs cleanly across any simulator).
 - **Cleanliness:** Never commit tool-generated build, simulation, or waveform artifacts.
 
 ---
