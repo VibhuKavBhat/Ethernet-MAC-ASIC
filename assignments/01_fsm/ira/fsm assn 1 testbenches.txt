@@ -1,0 +1,314 @@
+﻿1
+`timescale 1ns/1ps
+
+
+module tb_majority_1;
+  reg clk, rst, x;
+  wire y;
+
+
+  majority_1 uut (.clk(clk), .rst(rst), .x(x), .y(y));
+
+
+  initial clk = 0;
+  always #5 clk = ~clk;
+
+
+  task send_bit(input reg bit_val);
+    begin
+      @(negedge clk);
+      x = bit_val;
+      #2;
+      $display("x=%b -> y=%b", x, y);
+      @(posedge clk);
+    end
+  endtask
+
+
+  initial begin
+    rst = 0;
+    x   = 0;
+    #12 rst = 1;
+
+
+    send_bit(0);
+    send_bit(1);
+    send_bit(0);
+    send_bit(1);
+    send_bit(0);
+    send_bit(1);
+    send_bit(1);
+    send_bit(0);
+    send_bit(0);
+    send_bit(1);
+
+
+    $finish;
+  end
+endmodule
+
+
+
+
+
+
+2
+A
+`timescale 1ns/1ps
+
+
+module seq_ol;
+  reg clk, rst, x;
+  wire y;
+
+
+  seq_ol uut (.clk(clk), .rst(rst), .x(x), .y(y));
+
+
+  initial clk = 0;
+  always #5 clk = ~clk;
+
+
+  task send_bit(input reg bit_val);
+    begin
+      @(negedge clk);
+      x = bit_val;
+      #2;
+      $display("x=%b -> y=%b", x, y);
+      @(posedge clk);
+    end
+  endtask
+
+
+  initial begin
+    rst = 0;
+    x   = 0;
+    #12 rst = 1;
+
+
+    send_bit(1);
+    send_bit(0);
+    send_bit(1);
+    send_bit(0);
+    send_bit(1);
+    send_bit(0);
+    send_bit(1);
+    send_bit(1);
+    send_bit(0);
+    send_bit(1);
+    send_bit(0);
+
+
+    $finish;
+  end
+endmodule
+
+
+B
+`timescale 1ns/1ps
+
+
+module seq_nol;
+  reg clk, rst, x;
+  wire y;
+
+
+  seq_nol uut (.clk(clk), .rst(rst), .x(x), .y(y));
+
+
+  initial clk = 0;
+  always #5 clk = ~clk;
+
+
+  task send_bit(input reg bit_val);
+    begin
+      @(negedge clk);
+      x = bit_val;
+      #2;
+      $display("x=%b -> y=%b", x, y);
+      @(posedge clk);
+    end
+  endtask
+
+
+  initial begin
+    rst = 0;
+    x   = 0;
+    #12 rst = 1;
+
+
+    send_bit(1);
+    send_bit(0);
+    send_bit(1);
+    send_bit(0);
+    send_bit(1);
+    send_bit(0);
+    send_bit(1);
+    send_bit(1);
+    send_bit(0);
+    send_bit(1);
+    send_bit(0);
+
+
+    $finish;
+  end
+endmodule
+
+
+
+
+3
+`timescale 1ns/1ps
+
+
+module qs3;
+  reg clk, rst, x;
+  wire y;
+
+
+  qs3 uut (.clk(clk), .rst(rst), .x(x), .y(y));
+
+
+  initial clk = 0;
+  always #5 clk = ~clk;
+
+
+  task send_bit(input reg bit_val);
+    begin
+      @(negedge clk);
+      x = bit_val;
+      #2;
+      $display("x=%b -> y=%b", x, y);
+      @(posedge clk);
+    end
+  endtask
+
+
+  initial begin
+    rst = 0;
+    x   = 0;
+    #12 rst = 1;
+
+
+    send_bit(1);
+    send_bit(1);
+    send_bit(1);
+    send_bit(1);
+    send_bit(1);
+    send_bit(1);
+    send_bit(0);
+    send_bit(1);
+    send_bit(0);
+    send_bit(0);
+    send_bit(1);
+
+
+    $finish;
+  end
+endmodule
+
+
+
+
+4
+`timescale 1ns/1ps
+
+
+module qs4;
+  reg clk, rst, x;
+  wire y;
+
+
+  qs4 uut (.clk(clk), .rst(rst), .x(x), .y(y));
+
+
+  initial clk = 0;
+  always #5 clk = ~clk;
+
+
+  task send_bit(input reg bit_val);
+    begin
+      @(negedge clk);
+      x = bit_val;
+      #2;
+      $display("x=%b -> y=%b", x, y);
+      @(posedge clk);
+    end
+  endtask
+
+
+  initial begin
+    rst = 0;
+    x   = 0;
+    #12 rst = 1;
+
+
+    send_bit(0);
+    send_bit(1);
+    send_bit(0);
+    send_bit(0);
+    send_bit(1);
+    send_bit(1);
+    send_bit(0);
+    send_bit(1);
+    send_bit(1);
+    send_bit(0);
+    send_bit(0);
+
+
+    $finish;
+  end
+endmodule
+
+
+
+
+5
+`timescale 1ns/1ps
+
+
+module qs5;
+  reg clk, rst, x;
+  wire y;
+
+
+  qs5 uut (.clk(clk), .rst(rst), .x(x), .y(y));
+
+
+  initial clk = 0;
+  always #5 clk = ~clk;
+
+
+  task send_bit(input reg bit_val);
+    begin
+      @(negedge clk);
+      x = bit_val;
+      #2;
+      $display("x=%b -> y=%b", x, y);
+      @(posedge clk);
+    end
+  endtask
+
+
+  initial begin
+    rst = 0;
+    x   = 0;
+    #12 rst = 1;
+
+
+    send_bit(1);
+    send_bit(0);
+    send_bit(1);
+    send_bit(1);
+    send_bit(0);
+    send_bit(1);
+    send_bit(0);
+    send_bit(0);
+    send_bit(1);
+    send_bit(0);
+    send_bit(1);
+
+
+    $finish;
+  end
+endmodule
