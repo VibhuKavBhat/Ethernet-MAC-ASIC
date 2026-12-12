@@ -14,7 +14,7 @@ module prob_3(
     
     always @(posedge clk or posedge rst) begin
         if(rst) begin
-            next_state <= s0;
+            current_state <= s0;
             y <= 0;
         end
         else 
@@ -27,7 +27,7 @@ module prob_3(
             s0:
                 if(x==1'b0) begin
                     next_state = s0;
-                    y = 0;
+                    y = 1;
                 end
                 
                 else begin
