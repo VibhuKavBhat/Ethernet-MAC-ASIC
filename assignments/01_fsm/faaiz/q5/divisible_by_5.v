@@ -1,4 +1,3 @@
-
 module divisible_by_5 (
     input wire clk,
     input wire rst,
@@ -21,7 +20,9 @@ module divisible_by_5 (
             state <= next_state;
     end
 
+
     always @(*) begin
+
         next_state = state;
         z = 1'b0;
 
@@ -30,10 +31,8 @@ module divisible_by_5 (
             S0: begin
                 if (x)
                     next_state = S1;
-                else begin
+                else
                     next_state = S0;
-                    z = 1'b1;
-                end
             end
 
             S1: begin
@@ -52,24 +51,28 @@ module divisible_by_5 (
 
             S3: begin
                 if (x)
-                    next_state = S1;
-                else
                     next_state = S2;
+                else
+                    next_state = S1;
             end
 
             S4: begin
                 if (x)
-                    next_state = S3;
+                    next_state = S4;
                 else
-                    next_state = S1;
+                    next_state = S3;
             end
 
             default: begin
                 next_state = S0;
-                z = 1'b0;
             end
 
         endcase
+
+        // output is 1 when the new remainder is zero
+        if (next_state == S0)
+            z = 1'b1;
+
     end
 
 endmodule

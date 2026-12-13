@@ -1,3 +1,4 @@
+
 `timescale 1ns/1ps
 
 module tb_q1;
@@ -11,23 +12,28 @@ module tb_q1;
     q1 dut(clk, rst, x, z);
 
     always #5 clk = ~clk;
+
     integer i;
-    reg[9:0] seq = 10'b0101011001;
+    reg [9:0] seq = 10'b0101011001;
+
     initial begin
         $dumpfile("q1.vcd");
         $dumpvars(0, tb_q1);
-        clk = 0; rst = 1; x = 0;
+
+        clk = 0;
+        rst = 1;
+        x = 0;
+
         #12;
         rst = 0;
 
-        for(i = 9; i>= 0; i = i-1)begin
+        for (i = 9; i >= 0; i = i-1) begin
+            @(negedge clk);
             x = seq[i];
-            #12;
         end
 
-        rst = 1;
-        #7;
-
+        @(negedge clk);
         $finish;
     end
+
 endmodule

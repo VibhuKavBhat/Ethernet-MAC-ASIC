@@ -35,6 +35,16 @@ module tb_mod4_ones_detector;
 
         #12;
         rst = 0;
+
+
+        //simulating the glitches.
+        //the output changes immediately, even if posedge of clk has not occured
+        #1;
+        x = 1;
+        #1;
+        x = 0;
+
+        
         for (i = 10; i >= 0; i = i - 1) begin
             @(negedge clk);
             x = test_input[i];

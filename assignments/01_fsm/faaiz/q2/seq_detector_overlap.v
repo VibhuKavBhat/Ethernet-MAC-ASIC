@@ -6,10 +6,10 @@ module seq_detector_overlap (
     output reg z
 );
 
-    parameter S0 = 3'b000,
-              S1 = 3'b001,
-              S2 = 3'b010,
-              S3 = 3'b011;
+    parameter S0 = 2'b00,
+              S1 = 2'b01,
+              S2 = 2'b10,
+              S3 = 2'b11;
 
     reg [2:0] state, next_state;
 

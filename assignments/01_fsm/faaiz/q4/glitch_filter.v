@@ -21,6 +21,10 @@ module glitch_filter (
             state <= next_state;
     end
 
+
+    /* I've chosen  a moore machine here, because the output should show the accepted
+       inputs, and should not change with instantaneous changes to the input.
+    */
     always @(*) begin
         next_state = state;
         z = 1'b0;
