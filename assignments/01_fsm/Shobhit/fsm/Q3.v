@@ -16,5 +16,5 @@ always @(*)
     endcase
 
 always @(*)
-    y = (cs == S3) && x;   
+    y = (cs == S0 && !x) || (cs == S3 && x);  
 endmodule

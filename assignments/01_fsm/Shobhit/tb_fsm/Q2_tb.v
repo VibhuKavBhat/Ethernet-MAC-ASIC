@@ -4,9 +4,10 @@ module Q2_tb;
 
 reg clk = 0;
 reg rst, x;
-wire y;
+wire y_over, y_non;
 
-Q2_over dut (.clk(clk), .rst(rst), .x(x), .y(y));
+Q2_over     dut_over (.clk(clk), .rst(rst), .x(x), .y(y_over));
+Q2_non_over dut_non  (.clk(clk), .rst(rst), .x(x), .y(y_non));
 
 always #5 clk = ~clk;
 
