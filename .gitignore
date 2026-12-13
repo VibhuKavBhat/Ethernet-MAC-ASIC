@@ -26,6 +26,7 @@ xsim.dir/
 *.vpd
 *.wlf
 *.vvp
+*.out
 a.out
 obj_dir/
 simv
