@@ -19,34 +19,34 @@
 // =============================================================================
 
 module async_rx_fifo #(
-    parameter int DATA_W = 32,  // Data width (e.g., 32 for AXI-Stream or 8 for byte-wide)
-    parameter int USER_W = 4,   // Sideband width (e.g., tkeep[3:0])
-    parameter int DEPTH  = 512  // Number of entries (power of 2; 512 x 32b = 2 KB)
+    parameter DATA_W = 32,  // Data width (e.g., 32 for AXI-Stream or 8 for byte-wide)
+    parameter USER_W = 4,   // Sideband width (e.g., tkeep[3:0])
+    parameter DEPTH  = 512  // Number of entries (power of 2; 512 x 32b = 2 KB)
 ) (
     // -------------------------------------------------------------------------
     // Write Domain (rx_clk)
     // -------------------------------------------------------------------------
-    input  logic              wr_clk,
-    input  logic              wr_rst_n,   // Active-low reset synchronized to wr_clk
-    input  logic              wr_en,      // Speculatively push word when !wr_full
-    input  logic [DATA_W-1:0] wr_data,
-    input  logic [USER_W-1:0] wr_user,    // Sideband metadata (e.g., tkeep)
-    input  logic              wr_last,    // End-of-frame marker (tlast)
-    input  logic              wr_commit,  // 1-cycle pulse: publish speculative frame
-    input  logic              wr_drop,    // 1-cycle pulse: roll back speculative frame
-    output logic              wr_full,    // FIFO cannot accept more speculative words
+    input  wire              wr_clk,
+    input  wire              wr_rst_n,   // Active-low reset synchronized to wr_clk
+    input  wire              wr_en,      // Speculatively push word when !wr_full
+    input  wire [DATA_W-1:0] wr_data,
+    input  wire [USER_W-1:0] wr_user,    // Sideband metadata (e.g., tkeep)
+    input  wire              wr_last,    // End-of-frame marker (tlast)
+    input  wire              wr_commit,  // 1-cycle pulse: publish speculative frame
+    input  wire              wr_drop,    // 1-cycle pulse: roll back speculative frame
+    output wire              wr_full,    // FIFO cannot accept more speculative words
 
     // -------------------------------------------------------------------------
     // Read Domain (axi_clk)
     // -------------------------------------------------------------------------
-    input  logic              rd_clk,
-    input  logic              rd_rst_n,   // Active-low reset synchronized to rd_clk
-    input  logic              rd_en,      // Pop word when !rd_empty (1-cycle read latency)
-    output logic [DATA_W-1:0] rd_data,
-    output logic [USER_W-1:0] rd_user,
-    output logic              rd_last,
-    output logic              rd_valid,   // High for 1 cycle when rd_data is valid
-    output logic              rd_empty    // No committed words available to read
+    input  wire              rd_clk,
+    input  wire              rd_rst_n,   // Active-low reset synchronized to rd_clk
+    input  wire              rd_en,      // Pop word when !rd_empty (1-cycle read latency)
+    output wire [DATA_W-1:0] rd_data,
+    output wire [USER_W-1:0] rd_user,
+    output wire              rd_last,
+    output wire              rd_valid,   // High for 1 cycle when rd_data is valid
+    output wire              rd_empty    // No committed words available to read
 );
 
     // -------------------------------------------------------------------------
@@ -54,8 +54,8 @@ module async_rx_fifo #(
     //       Temporary stub tie-offs below allow top-level/wrapper compilation.
     // -------------------------------------------------------------------------
     assign wr_full  = 1'b0;
-    assign rd_data  = '0;
-    assign rd_user  = '0;
+    assign rd_data  = {DATA_W{1'b0}};
+    assign rd_user  = {USER_W{1'b0}};
     assign rd_last  = 1'b0;
     assign rd_valid = 1'b0;
     assign rd_empty = 1'b1;
