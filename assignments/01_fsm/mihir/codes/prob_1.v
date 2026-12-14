@@ -58,7 +58,7 @@ module question1(
     always @(*) begin
         case(current_state)
             s0: y = 0;
-            s1: y = 0;
+            s1: y = x;
             s2: y = x;
             s3: y = 1;
             default: y = 0;
