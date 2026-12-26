@@ -1,6 +1,7 @@
 // Some things worth knowing I noted down here(Worth Knowing):
 // crc_en has high priority than crc_init. If both are high, crc_en will be used and crc_init will be ignored.
-
+// Pulse crc_init one edge before accepting the first protected byte.
+// If crc_init and crc_en overlap, initialization wins and the byte is skipped.
 
 
 
@@ -29,7 +30,7 @@ the inter packet gap)*/
 reg [31:0] crc_reg; // Holds the CRC value while din is being processed
 
 
-wire [31:0] crc_next;
+wire [31:0] crc_next;//Combinational result of the next CRC value based on the current CRC value and the input data
 
 always @(posedge clk or negedge rst_n) begin
     if (!rst_n)
