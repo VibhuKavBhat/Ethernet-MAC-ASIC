@@ -1,6 +1,6 @@
-`timescale 1ps/
+`timescale 1ns/1ps
 
-module crc32_tb;
+module tb_crc32;
 
 //First initialising all input/outputs
 reg clk;
@@ -39,7 +39,7 @@ begin
     crc_init=0;
     crc_en=0;
     crc_din=0;
-    #10; //or use repeat(2) @(posedge clk); ==> Make sure to not use #10 if you are using a clock with a period of 10ns or less, as it may cause timing issues.
+    repeat(2) @(posedge clk); //==> Make sure to not use #10 if you are using a clock with a period of 10ns or less, as it may cause timing issues.
     rst_n=1;
 end
 endtask
@@ -75,12 +75,13 @@ end
 endtask
     
 integer err=0; //For counting number of errors
+
 task check_crc(input [31:0] expected_crc); //task to check the calculated CRC against the expected CRC value
 begin
     @(negedge clk);
     if(crc_out!==expected_crc) begin
         $display("Error: Expected CRC=0x%h, Calculated CRC=0x%h", expected_crc, crc_out);
-        err=err+1;
+        errors=errors+1;
     end
     else begin
         $display("CRC check passed: Expected CRC=0x%h, Calculated CRC=0x%h", expected_crc, crc_out);
@@ -88,10 +89,49 @@ begin
 end
 endtask
     
+integer i;
+initial 
+begin
+    errors=0;  
+    $display("Test 1 : Reset Test");
+    reset();
+    check_crc(32'h00000000); //After reset, CRC should be 0
+
+    $display("Test 2: Passing A Single Zero Byte");
+    init();
+    send_data(8'h00); //Sending a single zero byte
+    stop();
+    check_crc(32'hD202EF8D); //Expected CRC for a single zero byte is 0xD202EF8D
+
+    $display("Test 3: Passing A Single All One Byte");
+    init();
+    send_data(8'hFF); //Sending a single all one byte
+    stop();
+    check_crc(32'hFF000000); //Expected CRC for a single all one byte is 0xFF000000
+
+    $display("Test 4: Passing A Standard Sequence of Bytes");
+    init();
+    for(i = 0; i < 9; i = i + 1)
+        send_data(8'h31 + i);
+
+    stop();
+    check_crc(32'hCBF43926);
+
+
+     if(errors == 0)
+        $display("4 TESTS PASSED");
+    else
+        $display("FAILED: %0d errors", errors);
+
+    $finish;
+
+end
+
+
     initial 
     begin  // For GTK Wave
-    $dumpfile("crc32_tb.vcd");
-    $dumpvars(0, crc32_tb);
+    $dumpfile("tb_crc32.vcd");
+    $dumpvars(0, tb_crc32);
     end
 
 endmodule
